@@ -1,0 +1,6 @@
+import { useState } from 'react'
+import { BookOpen, Plus, ArrowUpLeft } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { subjects } from '../data/subjects'
+import { useAppState } from '../hooks/useAppState'
+export default function Subjects(){const {state}=useAppState();return <div className="page-stack"><div className="page-header"><div><div className="eyebrow">خطوة بخطوة</div><h1>المواد والدروس</h1><p>أضف أسماء الدروس كما ترد في كتبك، وتابع إتقانك لكل درس.</p></div></div><div className="subject-page-grid">{subjects.map(s=>{const list=state.lessons[s.id]||[],done=list.filter(l=>l.status==='done').length;return <Link to={`/subjects/${s.id}`} className="subject-large-card" key={s.id}><div className="large-subject-icon" style={{background:`${s.color}18`,color:s.color}}><BookOpen size={26}/></div><div className="large-subject-info"><h3>{s.name}</h3><p>{list.length} درس مسجل · {done} مكتمل</p><div className="progress-track"><i style={{width:`${list.length?done/list.length*100:0}%`,background:s.color}}/></div></div><ArrowUpLeft className="card-arrow"/></Link>})}</div><div className="schedule-note"><BookOpen size={18}/><div><b>ملاحظة مهمة حول محتوى المنهج</b><p>لم تُرفق الكتب بعد؛ لذلك لا توجد أسماء دروس أو أرقام صفحات افتراضية. أضف الدروس من واقع الكتاب، أو زوّدني بالكتب لاحقًا لإدخال الفهرس بدقة.</p></div></div></div>}

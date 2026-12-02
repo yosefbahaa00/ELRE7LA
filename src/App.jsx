@@ -1,0 +1,11 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import Dashboard from './pages/Dashboard'
+import Schedule from './pages/Schedule'
+import Subjects from './pages/Subjects'
+import SubjectDetail from './pages/SubjectDetail'
+import Exams from './pages/Exams'
+import Achievements from './pages/Achievements'
+import Settings from './pages/Settings'
+import { AppStateProvider } from './hooks/useAppState'
+export default function App(){return <AppStateProvider><Layout><Routes><Route path="/" element={<Dashboard/>}/><Route path="/schedule" element={<Schedule/>}/><Route path="/subjects" element={<Subjects/>}/><Route path="/subjects/:id" element={<SubjectDetail/>}/><Route path="/exams" element={<Exams/>}/><Route path="/achievements" element={<Achievements/>}/><Route path="/settings" element={<Settings/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></Layout></AppStateProvider>}
